@@ -1,0 +1,58 @@
+@startuml
+package "model" {
+  interface Vehicle
+  class Car
+  class Bike
+  class Van
+  class VehicleFactory
+  Vehicle <|.. Car
+  Vehicle <|.. Bike
+  Vehicle <|.. Van
+  VehicleFactory --> Vehicle : creates
+}
+
+package "pricing" {
+  interface PricingStrategy
+  class HourlyPricing
+  class DailyPricing
+  PricingStrategy <|.. HourlyPricing
+  PricingStrategy <|.. DailyPricing
+}
+
+package "decorator" {
+  abstract class VehicleDecorator
+  class GPSDecorator
+  class InsuranceDecorator
+  Vehicle <|-- VehicleDecorator
+  VehicleDecorator <|-- GPSDecorator
+  VehicleDecorator <|-- InsuranceDecorator
+}
+
+package "observer" {
+  interface Observer
+  interface Subject
+  class AvailabilityService
+  class Customer
+  Observer <|.. Customer
+  Subject <|.. AvailabilityService
+  AvailabilityService --> Observer : notifies
+}
+
+package "builder" {
+  class RentalOrder
+}
+
+package "facade" {
+  class RentalFacade
+  class BookingSystem
+  class PaymentSystem
+  class NotificationSystem
+  RentalFacade --> BookingSystem
+  RentalFacade --> PaymentSystem
+  RentalFacade --> NotificationSystem
+  RentalFacade --> AvailabilityService
+  RentalFacade --> VehicleFactory
+  RentalFacade --> RentalOrder
+}
+
+@enduml
